@@ -1,0 +1,9 @@
+build/
+deps/
+dist/
+art/tex/
+art/render/
+art/*.npz
+__pycache__/
+tools/espcheck/target/
+tools/espcheck/Cargo.lock

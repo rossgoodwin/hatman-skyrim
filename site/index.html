@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hat Man, a mod for Skyrim Special Edition</title>
+<meta name="description" content="One potion cures common disease. Drink five and the Hat Man comes to see what is keeping you up. A free horror mod for Skyrim Special Edition.">
+<link rel="canonical" href="https://rossgoodwin.com/hatman-skyrim/">
+<meta property="og:title" content="The Hat Man, a mod for Skyrim Special Edition">
+<meta property="og:description" content="One potion cures common disease. Drink five and the Hat Man comes to see what is keeping you up.">
+<meta property="og:image" content="https://rossgoodwin.com/hatman-skyrim/img/bedside.jpg">
+<meta property="og:url" content="https://rossgoodwin.com/hatman-skyrim/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314191d'/%3E%3Cellipse cx='16' cy='22' rx='14' ry='4' fill='%23e5436f'/%3E%3Cpath d='M8 21l2-12 5 1.500 1-.5 1 .5 5-1.500 2 12z' fill='%23e5436f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cousine&family=IM+Fell+English:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14191d;--slate:#1d242a;--slate2:#262f36;--line:#3d4952;--vellum:#e2dccd;--dim:#a3adb1;--syrup:#e5436f;--syrupdeep:#8d2242;--tallow:#e3b069;--dose:0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--night);color:var(--vellum);font:400 18px/1.6 Jost,"Futura","Century Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--tallow);text-underline-offset:3px}a:hover{color:#ffd79a}:focus-visible{outline:2px solid var(--tallow);outline-offset:3px}
+code{font:.86em Cousine,monospace;background:#0e1215;padding:.12em .4em;border:1px solid var(--line)}
+img,svg{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:300;line-height:1.12;margin:0;text-wrap:balance}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:24px;font-weight:400}
+p{margin:0 0 1em;max-width:66ch}
+/* loading screen */
+.load{position:relative;min-height:min(100svh,980px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.load>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:51% 20%;filter:brightness(calc(1.45 - var(--dose)*.11)) saturate(calc(1 - var(--dose)*.12));transition:filter 1.2s}
+.load:after{content:"";position:absolute;inset:0;background:linear-gradient(#14191d00 45%,#14191dd9 82%,#14191d)}
+.load .wrap{position:relative;z-index:2;width:100%;padding-bottom:44px;display:grid;grid-template-columns:1fr minmax(300px,430px);gap:32px 64px;align-items:end}
+h1{font-size:clamp(56px,10.5vw,138px);letter-spacing:-.02em;margin-left:-.05em}
+.sub{font-size:21px;margin:.7em 0 0;color:#cfd2cd;max-width:34ch}
+.tip{font-size:20px;line-height:1.45;margin:0 0 18px;min-height:4.4em;display:flex;align-items:flex-end}
+.bar{display:flex;align-items:center;gap:14px}.bar .cap{width:11px;height:11px;border:1px solid var(--vellum);transform:rotate(45deg);flex:none}
+.bar .track{flex:1;height:12px;border:1px solid var(--vellum);padding:2px}.bar .fill{height:100%;width:calc(var(--dose)*20%);background:var(--syrup);transition:width .5s}
+.drink{margin-top:18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;background:none;border:1px solid var(--vellum);padding:11px 20px;text-decoration:none;color:var(--vellum);line-height:1.2}
+.btn:hover{background:var(--vellum);color:var(--night)}.btn svg{height:26px;width:auto}
+.btn.go{background:var(--syrup);border-color:var(--syrup);color:#17060c;font-weight:500;padding:15px 26px;font-size:20px}.btn.go:hover{background:#ff6b92;border-color:#ff6b92;color:#17060c}
+.txt{background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;color:var(--dim)}.txt:hover{color:var(--vellum)}
+/* mod header, the way a mod page does it */
+nav{position:sticky;top:0;z-index:20;background:#14191df2;border-block:1px solid var(--line)}
+nav ul{list-style:none;display:flex;margin:0;padding:0;gap:30px;overflow-x:auto;scrollbar-width:none}nav a{display:block;padding:14px 0;color:var(--vellum);text-decoration:none;white-space:nowrap;position:relative}
+nav a:hover{color:var(--tallow)}nav a:hover:after{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;background:var(--tallow);transform:translateX(-50%) rotate(45deg)}nav li:last-child{margin-left:auto}nav li:last-child a{color:var(--syrup)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;padding:64px 24px 72px}
+.lede{font-size:23px;line-height:1.5}.file{background:var(--slate);border:1px solid var(--line);border-top:3px solid var(--syrup);align-self:start}
+.file .get{padding:22px}.file .btn.go{width:100%;justify-content:center}.file .alt{margin:14px 0 0;font-size:16px;color:var(--dim)}
+dl{margin:0;border-top:1px solid var(--line)}dl div{display:flex;justify-content:space-between;gap:18px;padding:9px 22px;border-bottom:1px solid #2b353c;font-size:16px}dl div:last-child{border:0}dt{color:var(--dim)}dd{margin:0;text-align:right}
+.status{border-left:3px solid var(--tallow);padding:2px 0 2px 18px;color:#d5cfc0;margin-top:28px;font-size:17px}
+section{padding:72px 0;border-top:1px solid var(--line)}section>.wrap>h2{margin-bottom:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.two.flip>:first-child{order:2}
+.panel{background:#10151850;background:#101518;border:1px solid var(--line)}
+figure{margin:0}figcaption{font-size:16px;color:var(--dim);padding-top:10px}
+/* diagrams */
+.stalk{width:100%}.stalk .cone{fill:#e3b06926;stroke:#e3b06966;transform-origin:300px 330px;transition:transform .55s}.stalk .dot{fill:none;stroke:#3d4952;stroke-dasharray:3 7}.stalk text{fill:var(--dim);font:15px Jost,sans-serif}.stalk #him{transition:transform .28s steps(2)}
+.stalkbar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);min-height:76px}
+.make{display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}.make figure{background:#101518;display:flex;flex-direction:column}.make svg,.make .im{height:440px;width:100%;object-fit:cover}.make svg{padding:16px 0}.make figcaption{padding:14px 18px;border-top:1px solid var(--line);margin-top:auto}
+.c{fill:#0b0d0f;stroke:#7e888d;stroke-width:.45}.c2{fill:#101417;stroke:#8d979c;stroke-width:.45}.hat,.band{fill:#07090a;stroke:#98a2a7;stroke-width:.45}.band{fill:var(--syrupdeep)}.h{fill:#1a1d1f;stroke:#687276;stroke-width:.35}.e{fill:#fff}.m{stroke:#98a2a7;stroke-width:.4;fill:none}.f{stroke:#262d32;stroke-width:.5;fill:none}.slit{stroke:#4a555b;stroke-width:.5;fill:none}.arm{stroke:#12171a;stroke-width:9;fill:none;stroke-linecap:round}.fin{stroke:#6a757a;stroke-width:.95;fill:none;stroke-linecap:round}
+.bn{stroke:var(--vellum);stroke-width:.6}.sk{stroke:var(--syrupdeep);stroke-width:.45}.jt{fill:var(--syrup)}
+.map{overflow-x:auto;padding:26px 22px 10px;margin-top:30px}.map svg{min-width:920px;width:100%}.wall{fill:#4a565e}.floor{fill:#1a2126}.syr{fill:var(--syrup)}.dais{fill:#222b31;stroke:#4a565e;stroke-width:5}.btl{fill:#ff9db6}.nt{fill:var(--vellum)}.bowl{fill:var(--tallow)}.hm circle{fill:#050607;stroke:#c7cdcf;stroke-width:4}.hm .cr{stroke-width:3}.map text{fill:var(--vellum);font:300 84px Jost,sans-serif;text-anchor:middle}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;padding:14px 22px;border-top:1px solid var(--line);font-size:16px;color:var(--dim)}.key span{display:flex;align-items:center;gap:9px}.key i{width:13px;height:13px;border-radius:50%}
+.rooms{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:28px 22px;counter-reset:r}.rooms li{grid-column:span 2;counter-increment:r}.rooms li:nth-child(n+4){grid-column:span 3}.rooms img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:brightness(1.3)}.rooms h3{margin:14px 0 4px}.rooms h3:before{content:counter(r) ". "}.rooms p{color:#c4c4ba;font-size:17px;margin:0}
+.shout svg{width:100%}.shout .ring{fill:none;stroke:var(--syrup);stroke-width:2}.shout text{fill:var(--vellum);font:300 21px Jost,sans-serif;text-anchor:middle}.shout .s{font-size:15px;fill:var(--dim)}
+.words{display:flex;gap:26px;font-size:clamp(44px,7vw,82px);font-weight:300;line-height:1;margin:6px 0 26px;flex-wrap:wrap}.words span{display:block;font-size:17px;color:var(--dim);line-height:1.4;margin-top:8px}
+table{border-collapse:collapse;width:100%;margin:6px 0 26px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}th{width:38%;color:var(--dim)}
+ol.steps{padding:0;margin:0;list-style:none;counter-reset:s}ol.steps li{counter-increment:s;padding:0 0 22px 52px;position:relative}ol.steps li:before{content:counter(s);position:absolute;left:0;top:-.12em;font-size:32px;font-weight:300;color:var(--syrup);line-height:1.3}
+.shots{display:grid;grid-template-columns:1.62fr 1fr;gap:14px;margin-top:28px}.shots img{width:100%;height:100%;object-fit:cover}.shots .w{grid-column:1/-1}
+details{border-block:1px solid var(--line);margin-top:34px}summary{cursor:pointer;padding:16px 0;font-size:20px}.notes{columns:2;column-gap:44px;padding-bottom:26px}.notes article{break-inside:avoid;font:19px/1.5 "IM Fell English",Georgia,serif;margin:0 0 28px;color:#e8dfc6;white-space:pre-line}.notes h4{font:italic 23px "IM Fell English",Georgia,serif;margin:0 0 6px;color:var(--tallow)}
+footer{border-top:1px solid var(--line);padding:56px 0 80px;color:var(--dim)}footer dl{border:0;max-width:640px;margin-bottom:28px}footer dl div{padding-inline:0;font-size:18px}footer dd{color:var(--vellum)}footer p{font-size:16px}
+#guest{position:fixed;right:-10px;bottom:-26px;z-index:30;width:min(26vw,210px);transform-origin:80% 100%;transform:translateY(105%);pointer-events:none;transition:transform .15s steps(1);filter:drop-shadow(0 0 26px #000)}#guest.on{transform:scale(var(--near,.5))}
+#say{position:fixed;left:0;right:0;bottom:0;z-index:31;background:#000000d9;border-top:1px solid var(--vellum);padding:20px 24px;display:none;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap}#say.on{display:flex}#say p{margin:0;font-size:19px}
+@media(max-width:880px){.load .wrap,.head,.two{grid-template-columns:minmax(0,1fr);gap:32px}.load .wrap{padding-bottom:30px}.two.flip>:first-child{order:0}.make{grid-template-columns:1fr 1fr}.make figure:last-child{grid-column:1/-1}.make svg{height:330px}.rooms li,.rooms li:nth-child(n+4){grid-column:1/-1}.notes{columns:1}.head{padding-block:44px}section{padding:52px 0}.tip{min-height:3em}.shots{grid-template-columns:1fr}nav ul{gap:24px}nav li:last-child{margin-left:0}.load>img{object-position:54% 0}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="load"><img src="img/bedside.jpg" alt="The Hat Man, tall and thin in a ragged coat and wide hat, stands at the foot of a bed in front of a moonlit window." width="1600" height="900" fetchpriority="high">
+<div class="wrap"><div><h1>The Hat Man</h1><p class="sub">A horror mod for Skyrim Special Edition about reading the label.</p></div>
+<div><p class="tip" id="tip" aria-live="polite">Drinking too many Cure Common Disease potions will cause phantoms to appear nearby.</p>
+<div class="bar" aria-hidden="true"><span class="cap"></span><div class="track"><div class="fill"></div></div><span class="cap"></span></div>
+<div class="drink"><button class="btn" id="drink"><svg viewBox="-5 -15.5 10 16.500" aria-hidden="true"><path d="{{BOTTLE}}" fill="#e5436f" stroke="#ffc2d1" stroke-width=".4"/><rect x="-4" y="-7.600" width="8" height="4.600" fill="#e2dccd"/></svg><span>Drink one</span></button><a href="#download">Just the download, thanks</a></div></div></div></header>
+
+<nav aria-label="Page sections"><div class="wrap"><ul><li><a href="#description">Description</a></li><li><a href="#dungeon">Dungeon</a></li><li><a href="#shout">Shout</a></li><li><a href="#images">Images</a></li><li><a href="#install">Installation</a></li><li><a href="https://github.com/rossgoodwin/hatman-skyrim/issues">Bugs</a></li><li><a class="dl" href="https://github.com/rossgoodwin/hatman-skyrim/releases/latest/download/HatMan.zip">Download</a></li></ul></div></nav>
+
+<main>
+<div class="wrap head" id="description"><div><p class="lede">One Potion of Cure Common Disease cures common disease. It is now the most common potion in Skyrim. Nothing stops you from drinking five.</p>
+<p>On the fifth, every sound stops and he is standing in front of you. He follows you through doors. He waits at the foot of your bed. If you want to know what he is called, you will have to go to his house and ask.</p>
+<p>The mod adds a custom creature with his own skeleton and animations, a five-chamber dungeon, a dragon shout, a potion, six loading screens and a full set of sounds. It changes no vanilla records.</p>
+<p class="status">This is the first public build. It passes a simulated play-through and a full file check, but it has had very little time in the real game. Save first, and <a href="https://github.com/rossgoodwin/hatman-skyrim/issues">report what breaks</a>.</p></div>
+<aside class="file" id="download" aria-label="Download"><div class="get"><a class="btn go dl" href="https://github.com/rossgoodwin/hatman-skyrim/releases/latest/download/HatMan.zip">Download the mod</a><p class="alt">Works with Vortex, Mod Organizer 2, or by hand. <a href="https://github.com/rossgoodwin/hatman-skyrim/releases">All versions</a></p></div>
+<dl><div><dt>Version</dt><dd id="v">{{VERSION}}</dd></div><div><dt>File size</dt><dd id="size">see release</dd></div><div><dt>Updated</dt><dd id="date">December 31, 2026</dd></div><div><dt>Game</dt><dd>Special or Anniversary Edition</dd></div><div><dt>Plugin</dt><dd>Light, uses no slot</dd></div><div><dt>Requires</dt><dd>Nothing else</dd></div><div><dt>Created by</dt><dd>Ross Goodwin</dd></div><div><dt>Idea</dt><dd>Graham</dd></div></dl></aside></div>
+
+<section><div class="wrap two"><div><h2>He hurries when you are not looking</h2><p>While you watch him, he drifts toward you too slowly to be sure of. Turn away and he covers a third of the distance every couple of seconds, one footstep at a time.</p><p>If he reaches you, you lose three hours, your strength, and some of your health. He never kills you. Sleeping sends him away, but he waits until you wake up to leave.</p></div>
+<figure class="panel"><svg class="stalk" viewBox="0 0 600 420" role="img" aria-label="View from above. You are at the bottom with a cone of vision. The Hat Man is ahead and steps closer whenever the cone points away."><g class="dot"><circle cx="300" cy="330" r="80"/><circle cx="300" cy="330" r="160"/><circle cx="300" cy="330" r="240"/></g><path id="cone" class="cone" d="M300 330 L150 74 A296 296 0 0 1 450 74 Z"/><g id="him" transform="translate(300,75)"><circle r="21" fill="#050607" stroke="#e2dccd" stroke-width="2"/><circle r="10" fill="#050607" stroke="#e2dccd" stroke-width="1.500"/></g><circle cx="300" cy="330" r="9" fill="#e3b069"/><text x="318" y="352">You</text></svg><div class="stalkbar"><span id="stalksay" aria-live="polite">You are watching him.</span><button class="btn" id="turn">Look away</button></div></figure></div></section>
+
+<section><div class="wrap"><h2>Drawn, rigged, then dressed</h2><p>Every model starts as an SVG curve. The same outline that draws him on this page cuts his coat and turns his hat in the game. He has 88 bones, counting the ones in his coat.</p>
+<div class="make"><figure><svg viewBox="-42 -172 84 176" aria-label="Line drawing of the Hat Man">{{FIG}}</svg><figcaption>The drawing</figcaption></figure><figure><svg viewBox="-42 -172 84 176" aria-label="The Hat Man's skeleton">{{RIG}}</svg><figcaption>The skeleton</figcaption></figure><figure><img class="im" src="img/reach.jpg" alt="The finished model, jaw open, arms out" loading="lazy" style="object-position:50% 40%"><figcaption>The finished model, seen from too close</figcaption></figure></div></div></section>
+
+<section id="dungeon"><div class="wrap"><h2>The Dispensary</h2><p>By the Guardian Stones, below Riverwood, there is a door with nothing behind it. Inside are five chambers, one for each dose, and more Sacred Syrup than anyone needs. Bring five bottles to the bowl at the far end.</p>
+<div class="panel map-w"><div class="map"><svg viewBox="-30 -460 4690 1000" role="img" aria-label="Floor plan of the Dispensary: five chambers in a line, joined by corridors, with channels of syrup and eight figures in the fourth.">{{PLAN}}</svg></div><div class="key"><span><i style="background:#e5436f"></i>Syrup, flowing</span><span><i style="background:#ff9db6"></i>Syrup, bottled</span><span><i style="background:#e2dccd;border-radius:0"></i>Olfrid's notes</span><span><i style="background:#e3b069"></i>The bowl</span><span><i style="background:#050607;border:2px solid #c7cdcf"></i>Only statues</span></div></div>
+<ol class="rooms"><li><img src="img/one.jpg" alt="A candlelit shop lined with pink bottles" loading="lazy" width="1600" height="900"><h3>The shop</h3><p>Warm, tidy, free of charge.</p></li><li><img src="img/two.jpg" alt="A ward with beds and a gutter of syrup down the middle" loading="lazy" width="1600" height="900"><h3>The ward</h3><p>There is a hat on every pillow.</p></li><li><img src="img/three.jpg" alt="A dark room hung with hundreds of hats" loading="lazy" width="1600" height="900"><h3>The cloakroom</h3><p>Hats received: 214. Hats collected: 0.</p></li><li><img src="img/four.jpg" alt="A long pillared gallery with hatted figures standing in syrup" loading="lazy" width="1600" height="900"><h3>The gallery</h3><p>Olfrid carved eight statues. He counted them every time he turned round.</p></li><li><img src="img/five.jpg" alt="A tall sanctum, a giant hat hanging over a syrup font where he stands" loading="lazy" width="1600" height="900"><h3>The sanctum</h3><p>He is bigger at home.</p></li></ol></div></section>
+
+<section id="shout"><div class="wrap two flip shout"><div><h2>He comes when he is called</h2><div class="words"><div>Vul<span>Dark</span></div><div>Mun<span>Man</span></div><div>Hat<span>Hat</span></div></div><p>The dragon tongue had no word for hat. It does now. Pay your tribute and he will teach you his name, and shouting it brings him to your side in battle.</p><p>He strikes once for each word. He strikes bandits, dragons, guards and your housecarl, and he strikes you. He leaves children alone.</p></div>
+<figure class="panel"><svg viewBox="0 0 600 470" role="img" aria-label="Three rings spread from the Hat Man, one per word. Everyone inside is hurt, including you."><circle cx="300" cy="225" r="205" fill="#e5436f14"/><circle class="ring" cx="300" cy="225" r="75"/><circle class="ring" cx="300" cy="225" r="140" opacity=".65"/><circle class="ring" cx="300" cy="225" r="205" opacity=".35"/><g transform="translate(300,268) scale(.74)">{{FIG}}</g><g fill="#e2dccd"><circle cx="196" cy="256" r="8" fill="#e3b069"/><circle cx="412" cy="150" r="8"/><circle cx="440" cy="280" r="8"/><circle cx="380" cy="352" r="8"/></g><text x="196" y="288">You</text><text x="412" y="136" class="s">Bandit</text><text x="440" y="308" class="s">Dragon</text><text x="380" y="380" class="s">Lydia</text><text x="300" y="455" class="s">Everyone in the circle, once per word</text></svg></figure></div></section>
+
+<section id="images"><div class="wrap"><h2>Images</h2><p>Rendered from the files in the download, outside the game. Screenshots from Skyrim will replace these as they come in.</p><div class="shots"><img src="img/potion.jpg" alt="Pink bottles labelled Cure Common Disease, one (1) is plenty, with someone standing behind the table" loading="lazy"><img src="img/handbill.jpg" alt="A handbill reading: Common disease? Cured, by the crate. We do not discuss five." loading="lazy"><img class="w" src="img/sheet.jpg" alt="Four views of the Hat Man model" loading="lazy"></div>
+<details><summary>Read Olfrid's notes (spoilers for the dungeon)</summary><div class="notes"><article><h4>Ward Book, Second Dose</h4>They are all quite well. That is the difficulty. There is nothing left to cure them of, and they keep asking for the spoon.
+
+Bed four says there is a tall man in the corner. There is no one in the corner. I moved the bed to be kind, and now bed six says it.</article><article><h4>Cloakroom Ledger</h4>None of them has a name inside. They are all the same size. They are all a little warm.
+
+I have stopped calling it medicine. The others already call it sacred. I only sign for the barrels.</article></div></details></div></section>
+
+<section id="install"><div class="wrap two" style="align-items:start"><div><h2 style="margin-bottom:26px">Installation</h2><ol class="steps"><li>Download <code>HatMan.zip</code>.</li><li>Drop it into Vortex or Mod Organizer 2 and enable it. By hand, unzip it into <code>Skyrim Special Edition/Data</code> and turn on <code>HatMan.esp</code>.</li><li>Load any save. A handbill and six bottles appear in your pack.</li><li>Read the handbill for settings, or to go straight to the Dispensary.</li></ol></div>
+<div><h2 style="margin-bottom:14px">Requirements</h2><table><tr><th>Game</th><td>Skyrim Special Edition or Anniversary Edition</td></tr><tr><th>SKSE, SkyUI, DLC</th><td>Not needed</td></tr><tr><th>Load order</th><td>Anywhere</td></tr><tr><th>Conflicts</th><td>None expected. It edits no vanilla records.</td></tr><tr><th>Followers</th><td>Leave them outside the Dispensary. He only invited you.</td></tr><tr><th>Uninstalling</th><td>Choose "Make him leave" in the handbill, save, then remove it.</td></tr></table></div></div></section>
+</main>
+<footer><div class="wrap"><dl><div><dt>Models, scripts, sound and writing</dt><dd>Ross Goodwin, with Claude</dd></div><div><dt>Idea</dt><dd>My brother Graham</dd></div><div><dt>Hat</dt><dd>Also Graham</dd></div></dl><p>Graham and the Hat Man have never been seen in the same room.</p><p><a href="https://github.com/rossgoodwin/hatman-skyrim">Source on GitHub</a>. An unofficial fan project; The Elder Scrolls V: Skyrim belongs to Bethesda Softworks. The potions here are fictional. With real medicine, one dose means one dose.</p></div></footer>
+<svg id="guest" viewBox="-42 -170 84 172" aria-hidden="true">{{FIG}}</svg><div id="say" role="status"><p></p><button class="btn">Make him leave</button></div>
+<script>
+(()=>{const $=s=>document.querySelector(s),root=document.documentElement;
+const tips=['It tastes of cherries and pennies. You are cured.','You were already cured. You are now very cured.','Your mouth is dry. The shadows on this page are the wrong length.','Someone tall just stepped out of sight.','He is here. He only moves when you are not looking.'];
+let n=0,near=.5,mark=0;const g=$('#guest'),say=$('#say'),btn=$('#drink');
+const speak=t=>{say.querySelector('p').textContent=t;say.classList.add('on')};
+btn.onclick=()=>{if(n>=5)return;n++;root.style.setProperty('--dose',n);$('#tip').textContent=tips[n-1];btn.querySelector('span').textContent=n<5?'Drink another':'The bottle is empty';if(n==5){btn.disabled=true;near=.5;mark=scrollY;g.style.setProperty('--near',near);g.classList.add('on')}};
+const step=()=>{if(n<5||near>=2.6)return;near*=1.36;g.style.setProperty('--near',near);if(near>1.1&&!say.classList.contains('on'))speak('He was further away before.');if(near>=2.6)speak('You do not remember scrolling this far.')};
+addEventListener('scroll',()=>{if(n==5&&Math.abs(scrollY-mark)>innerHeight*.9){mark=scrollY;step()}},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)step()});
+say.querySelector('button').onclick=()=>{n=0;root.style.setProperty('--dose',0);g.classList.remove('on');say.classList.remove('on');btn.disabled=false;btn.querySelector('span').textContent='Drink one';$('#tip').textContent='You slept it off. The corner is only a corner.'};
+let y=75,away=false;const him=$('#him'),cone=$('#cone'),turn=$('#turn'),ss=$('#stalksay');
+turn.onclick=()=>{if(y>=300){y=75;him.setAttribute('transform','translate(300,75)');away=false}else{away=!away;if(away){y=330-(330-y)*.62;if(330-y<52)y=300;him.setAttribute('transform',`translate(300,${y})`)}}
+cone.style.transform=away?'rotate(180deg)':'';turn.textContent=y>=300?'Wake up':away?'Look back':'Look away';ss.textContent=y>=300?'Three hours are gone. He is straightening his hat.':away?'You hear one footstep.':y>75?'He is closer. He is not moving.':'You are watching him.'};
+fetch('https://api.github.com/repos/rossgoodwin/hatman-skyrim/releases/latest').then(r=>r.ok?r.json():0).then(r=>{if(!r)return;const a=r.assets.find(a=>a.name=='HatMan.zip');$('#v').textContent=r.tag_name.replace(/^v/,'');$('#date').textContent=new Date(r.published_at).toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'});if(a)$('#size').textContent=(a.size/1048576).toFixed(0)+' MB'}).catch(()=>{});
+})();
+</script>
+</body></html>
