@@ -46,4 +46,5 @@ for n,(f,w) in dict(bedside=('hero_bed.png',1600),reach=('hero_loom.png',1200),p
 os.makedirs(HM+'/docs/img',exist_ok=True)
 for f in os.listdir(OUT+'/img'):shutil.copy(f'{OUT}/img/{f}',HM+'/docs/img/')
 shutil.copytree(HM+'/site/fonts',OUT+'/fonts',dirs_exist_ok=True)
+for f in('hatman-player.js','hatman-cometh.m4a'):shutil.copy(f'{HM}/site/{f}',OUT)
 print('site ok',len(h)//1024,'KB')
