@@ -1,0 +1,18 @@
+# Publishes the version in VERSION as a release. Run it by hand: Actions > Publish release > Run workflow.
+name: Publish release
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the mod
+        run: cd mod && zip -qr9 ../HatMan.zip .
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(cat VERSION)
+          gh release create "v$v" HatMan.zip --target "$GITHUB_SHA" --title "The Hat Man $v" --notes-file docs/release-notes.md

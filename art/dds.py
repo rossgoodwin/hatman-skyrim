@@ -27,7 +27,7 @@ def fillbg(im,c):
 def handbill():
     W,H=768,1024;r=np.random.default_rng(5);im=Image.new('RGB',(W,H),(205,186,146));d=ImageDraw.Draw(im);F=lambda s,b='-Bold':ImageFont.truetype(f'/usr/share/fonts/truetype/dejavu/DejaVuSerif{b}.ttf',s);ink=(38,25,18);cx=W/2
     d.rectangle([34,34,W-34,H-34],outline=ink,width=5);d.rectangle([46,46,W-46,H-46],outline=ink,width=2)
-    d.text((cx,120),'COMMON DISEASE?',font=F(58),fill=ink,anchor='mm');d.text((cx,196),'Cured, by the crate.',font=F(36,''),fill=ink,anchor='mm')
+    d.text((cx,120),'COMMON DISEASE?',font=F(50),fill=ink,anchor='mm');d.text((cx,196),'Cured, by the crate.',font=F(36,''),fill=ink,anchor='mm')
     s=120;hy=470;d.ellipse([cx-2.3*s,hy-.18*s,cx+2.3*s,hy+.42*s],fill=ink);d.polygon([(cx-1.12*s,hy),(cx-.92*s,hy-1.35*s),(cx-.4*s,hy-1.5*s),(cx,hy-1.3*s),(cx+.4*s,hy-1.5*s),(cx+.92*s,hy-1.35*s),(cx+1.12*s,hy)],fill=ink)
     for x in(-.42,.42): d.ellipse([cx+x*s-9,hy+88-9,cx+x*s+9,hy+88+9],fill=(120,16,26))
     d.text((cx,690),'One dose cures.',font=F(44),fill=ink,anchor='mm');d.text((cx,752),'Two doses cure nothing further.',font=F(32,''),fill=ink,anchor='mm');d.text((cx,850),'We do not discuss five.',font=F(44),fill=(120,16,26),anchor='mm')

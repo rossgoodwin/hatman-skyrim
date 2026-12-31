@@ -8,7 +8,7 @@ One Potion of Cure Common Disease cures common disease. Drink five and the Hat M
 
 **[Download the latest release](https://github.com/rossgoodwin/hatman-skyrim/releases/latest)** | [Mod page](https://rossgoodwin.com/hatman-skyrim/) | [Report a problem](https://github.com/rossgoodwin/hatman-skyrim/issues)
 
-> **Status: first public build.** Every script has been run against a simulated Skyrim, and every record, mesh and texture has been checked by a second program. It has not had a long play-through in the real game yet. Make a save first, and please file what you find.
+> **Status: first public build.** Every script has been run against a simulated Skyrim, and every record, mesh and texture has been checked by a second program. Nobody has played it through in the real game yet. Make a save first, and please file what you find.
 
 ## What it adds
 

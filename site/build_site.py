@@ -32,7 +32,7 @@ def plan():
         elif b=='HatMan_Watching':s+=hat(round(y),round(x),1.5 if q['name']=='Host' else 1)
         elif b.startswith('HatMan_Note'):s+=f'<rect class="nt" x="{y-11:.0f}" y="{x-14:.0f}" width="22" height="28"/>'
         elif b=='HatMan_Bowl':s+=f'<circle class="bowl" cx="{y:.0f}" cy="{x:.0f}" r="19"/>'
-    for i,(a,b,c,d) in enumerate(RM[::2]):s+=f'<text x="{(c+d)/2:.0f}" y="520">{i+1}</text>'
+    for i,(a,b,c,d) in enumerate(RM[::2]):s+=f'<text x="{(c+d)/2:.0f}" y="530">{i+1}</text>'
     return s
 V=dict(FIG=FIG,RIG=rig(),PLAN=plan(),BOTTLE=bottle,VERSION=open(HM+'/VERSION').read().strip())
 h=open(HM+'/site/index.html').read()
@@ -45,4 +45,5 @@ for n,(f,w) in dict(bedside=('hero_bed.png',1600),reach=('hero_loom.png',1200),p
     else:print('missing',f)
 os.makedirs(HM+'/docs/img',exist_ok=True)
 for f in os.listdir(OUT+'/img'):shutil.copy(f'{OUT}/img/{f}',HM+'/docs/img/')
+shutil.copytree(HM+'/site/fonts',OUT+'/fonts',dirs_exist_ok=True)
 print('site ok',len(h)//1024,'KB')
