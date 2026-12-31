@@ -7,3 +7,8 @@ art/*.npz
 __pycache__/
 tools/espcheck/target/
 tools/espcheck/Cargo.lock
+trailer/*.mp4
+trailer/*.wav
+trailer/*.png
+trailer/list.txt
+trailer/__pycache__/
