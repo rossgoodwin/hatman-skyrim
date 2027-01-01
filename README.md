@@ -39,13 +39,30 @@ This mod is a procedural jump scare generator. The scares are not on a schedule.
 
 A Skyrim Special Edition mod about reading the label.
 
+## Notice of curse
+
+![Official-looking notice from the fictional Bureau of Unscheduled Visitors, Office of Hats. Notice of curse. This mod is cursed. Do not play. Do not look away. Stamped: cursed.](docs/img/curse.svg)
+
+1. **This mod is finished, because it is cursed.**
+2. We played it once. It released the Hat Man into the crystal grid, and he will not come out.
+3. We can't play it again, and we won't be working on it. You shouldn't play it either.
+4. If you want to take over development, the code is yours under the [MIT license](LICENSE). So is he.
+
+**Without the curse:** Version 0.1 is the only release, it has had almost no testing in the real game, and no updates are planned. Make a save first.
+
+Signed,<br>████ ██████<br>Acting Director, Office of Hats<br>(The last Director looked away.)
+
+*The Bureau of Unscheduled Visitors does not exist.*
+
+---
+
 ![He is at the foot of the bed](docs/img/bedside.jpg)
 
 One Potion of Cure Common Disease cures common disease. Drink five and the Hat Man comes to see what is keeping you up. He only hurries when you are not looking at him.
 
 **[Download the latest release](https://github.com/rossgoodwin/hatman-skyrim/releases/latest)** | [Mod page](https://rossgoodwin.com/hatman-skyrim/) | [Report a problem](https://github.com/rossgoodwin/hatman-skyrim/issues)
 
-> **Status: first public build.** Every script has been run against a simulated Skyrim, and every record, mesh and texture has been checked by a second program. Nobody has played it through in the real game yet. Make a save first, and please file what you find.
+> **Status: version 0.1, the first and last build.** Every script has been run against a simulated Skyrim, and every record, mesh and texture has been checked by a second program. It has had almost no testing in the real game. Make a save first. You can still file what you find, for whoever takes this over.
 
 ## What it adds
 
@@ -97,3 +114,7 @@ Models, scripts, sound and writing by Ross Goodwin, with Claude. The idea came f
 Built with [nifly](https://github.com/ousnius/nifly), [papyrus-compiler](https://github.com/russo-2025/papyrus-compiler), [Blender](https://www.blender.org), the [xEdit](https://github.com/TES5Edit/TES5Edit) record definitions, [Mutagen FormKeys](https://github.com/Mutagen-Modding/Mutagen.Bethesda.FormKeys) and [PyNifly](https://github.com/BadDogSkyrim/PyNifly)'s notes on the file formats.
 
 The Elder Scrolls V: Skyrim belongs to Bethesda Softworks. This is an unofficial fan project. All models, textures, sounds and text here are original. Potions in the mod are fictional; if you are taking real medicine, one dose means one dose.
+
+## License
+
+[MIT](LICENSE), copyright 2026 Ross Goodwin. It does not cover the song "The Hatman Cometh" and the web fonts on the mod page, which keep their own terms; and the script declarations in `tools/papyrus-headers/`, to the extent they belong to Bethesda. Skyrim itself belongs to Bethesda.
