@@ -37,7 +37,7 @@ def plan():
 V=dict(FIG=FIG,RIG=rig(),PLAN=plan(),BOTTLE=bottle,VERSION=open(HM+'/VERSION').read().strip())
 h=open(HM+'/site/index.html').read()
 for k,v in V.items():h=h.replace('{{'+k+'}}',v)
-assert '{{' not in h;open(OUT+'/index.html','w').write(h);open(OUT+'/.nojekyll','w').close()
+assert '{{' not in h;open(OUT+'/index.html','w').write(h);open(OUT+'/.nojekyll','w').close();os.makedirs(OUT+'/img',exist_ok=True);open(OUT+'/img/warning.svg','w').write(open(HM+'/docs/img/warning.svg').read())
 from PIL import Image
 S=HM+'/art/render/'
 for n,(f,w) in dict(bedside=('hero_bed.png',1600),reach=('hero_loom.png',1200),potion=('potion.png',1200),sheet=('sheet.png',1600),one=('d_one.png',1600),two=('d_two.png',1600),three=('d_three.png',1600),four=('d_four.png',1600),five=('d_five.png',1600),handbill=('handbill.png',700)).items():

@@ -1,5 +1,8 @@
 # Test route (ten minutes)
 
+> [!CAUTION]
+> This mod may scare you to death. In rare cases, a sudden scare can trigger a heart attack or a dangerous heart rhythm. This mod has sudden loud sounds, flashing images and camera shake. Do not play it if you have a heart condition or photosensitive epilepsy. Stop if you feel unwell, and get medical help if you have chest pain, faint or have a seizure. Read the [full warning](../README.md) first. Bring salt.
+
 Make a save first. Open the console with `~`.
 
 1. **Load in.** After about ten seconds: "Someone has left medicine in your pack. And a handbill." Check Potions (6) and Books (1). Look at the bottle and the handbill in the inventory: are they upright and readable?
