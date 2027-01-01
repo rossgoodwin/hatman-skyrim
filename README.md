@@ -111,7 +111,7 @@ There is no Creation Kit in this project. The whole mod builds from the files he
 
 Models, scripts, sound and writing by Ross Goodwin, with Claude. The idea came from Ross's brother Graham. So did the hat. Graham and the Hat Man have never been seen in the same room.
 
-The game logic is inspired by [*LSD: Dream Emulator*](https://www.ebay.com/sch/i.html?_nkw=LSD+Dream+Emulator+PlayStation) for the original PlayStation.
+The game logic is inspired by [*LSD: Dream Emulator*](https://www.ebay.com/sch/i.html?_nkw=LSD+Dream+Emulator+PlayStation) for the original PlayStation. That game is, fundamentally, about someone following you around. So is this mod.
 
 Built with [nifly](https://github.com/ousnius/nifly), [papyrus-compiler](https://github.com/russo-2025/papyrus-compiler), [Blender](https://www.blender.org), the [xEdit](https://github.com/TES5Edit/TES5Edit) record definitions, [Mutagen FormKeys](https://github.com/Mutagen-Modding/Mutagen.Bethesda.FormKeys) and [PyNifly](https://github.com/BadDogSkyrim/PyNifly)'s notes on the file formats.
 
